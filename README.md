@@ -4,7 +4,8 @@ E-Reader Compass is an interactive comparison dashboard for e-readers. It helps 
 
 I built the original Power BI report around **35 device configurations**, using pandas to clean and standardize product data. I later rebuilt the dashboard in Plotly, automated USD price collection from Bigme and Supernote product pages in Python, and joined price observations to device specifications. The rebuilt dashboard compares devices across **11 brands**.
 
-![E-Reader Compass dashboard showing price versus storage and a device comparison table](docs/dashboard-preview.png)
+![E-Reader Compass dashboard showing price versus storage and a device comparison table](./dashboard-preview.png)
+
 
 ## What the dashboard shows
 
