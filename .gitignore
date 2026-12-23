@@ -1,0 +1,13 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+.venv-chart/
+.env
+.env.*
+ereader_interactive.html
+ereader_price_chart.html
+price_history_test.csv
+Ereader_Database_Master_V13_Colors.xlsx
+*Resume*
+*Transcript*
