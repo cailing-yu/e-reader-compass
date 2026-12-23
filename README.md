@@ -13,6 +13,12 @@ I built the original Power BI report around **35 device configurations**, using 
 - Filters for brand, budget, model, display characteristics, frontlight, waterproofing, and price type. The chart, summary metrics, and comparison table respond to the filters.
 - A sortable comparison table with selectable columns and a shortlist that can be saved in the browser when local storage is available.
 
+## Original Power BI Report
+
+The original Power BI report compared prices and specifications across 35 e-reader configurations, with interactive filters for budget and device features.
+
+![Original E-Reader Compass report built in Power BI](./e-reader-previous%20Power%20BI%20dashboard.jpg)
+
 ## Run the Plotly dashboard
 
 From the repository root:
