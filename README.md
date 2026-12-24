@@ -56,6 +56,25 @@ To refresh the Bigme observations and rebuild the data from scratch, run the fol
 .venv-chart/bin/python build_interactive_chart.py
 ```
 
+## SQL data validation and troubleshooting
+
+Run the checks from the repository root with Python 3. The runner loads the checked-in CSVs into an in-memory SQLite database and executes [the validation queries](ereader_price_tracker/validate_data.sql).
+
+```bash
+python3 ereader_price_tracker/validate_data.py
+```
+
+The checks look for blank or duplicate device IDs, ambiguous display keys, unmatched rows, missing price provenance, invalid prices, and price differences between the dashboard and source snapshots. Validation failures exit with status 1. Retained historical prices appear in a separate diagnostic list. The checked-in snapshot reports **0 validation issues** and **10 retained historical prices**.
+
+### Case study: A historical Kobo price passed the non-historical filter
+
+1. **Reproduce.** With the original builder at commit `643aedc`, select Kobo and **Verified non-historical prices**. Kobo Sage (32GB) was still eligible at **$269.00**.
+2. **Trace the row.** Join the dashboard and specification rows on brand and model, then join the price source on `device_id`. The SQL result identifies `v13-kobo-sage-32` with `method = 'historical_retained'`. Its source record says the official US store was sold out and the project kept the earlier $269.00 quote.
+3. **Find the cause.** The dashboard builder classified only `v13_historical` as historical. The retained Kobo quote fell through to **Web reference**, a category accepted by the non-historical filter.
+4. **Fix and verify.** The builder now classifies both methods as **Historical price**. Rebuild the HTML and select **Exclude historical prices** or **Verified non-historical prices** to exclude the Sage quote. Clear the price-type filter to see the device and its historical quote again.
+
+The case uses the checked-in data. The source note describes availability when the quote was checked.
+
 ## How to interpret prices
 
 Prices are snapshots tied to a model, storage configuration, source, and observation time when available. The dashboard retains historical prices for devices without a comparable current quote. Retailer listings, out-of-stock listings, and converted or secondary-market references can differ from official US retail offers. Check the quote notes before comparing prices as if they represent the same condition, bundle, or market.

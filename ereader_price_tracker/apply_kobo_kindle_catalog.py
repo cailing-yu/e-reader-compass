@@ -70,16 +70,6 @@ def main():
     write(specs_path, specs_fields, specs.values())
     write(prices_path, price_fields, prices.values())
     write(ROOT / "ereader_powerbi.csv", display, output)
-    chart = ROOT / "build_interactive_chart.py"
-    if chart.exists():
-        text = chart.read_text(encoding="utf-8")
-        revised = text.replace(
-            'method === "v13_historical"',
-            '["v13_historical", "historical_retained"].includes(method)',
-        )
-        if revised != text:
-            compile(revised, str(chart), "exec")
-            chart.write_text(revised, encoding="utf-8")
     print(f"Updated {len(catalog)} Kobo/Kindle configurations; {len(output)} total devices.")
 
 if __name__ == "__main__":

@@ -36,7 +36,7 @@ for row in rows:
 
     method = quote.get("method")
     price_type = (
-        "Historical price" if method == "v13_historical"
+        "Historical price" if method in {"v13_historical", "historical_retained"}
         else "Automatically collected" if method == "price_history"
         else REFERENCE_TYPES.get(device_id, "Web reference")
     )
@@ -885,7 +885,7 @@ section[aria-label="Price and storage chart"] {
     <label class="field">Price Type
       <select id="price-type-filter">
         <option value="">All devices</option>
-        <option value="exclude-v13">Exclude V13 historical prices</option>
+        <option value="exclude-historical">Exclude historical prices</option>
         <option value="verified">Verified non-historical prices</option>
         <option value="automatic">Automatically collected only</option>
       </select>
@@ -1772,7 +1772,7 @@ function drawMetrics(filtered) {
 
 function matchesPriceType(device) {
   const mode = $("price-type-filter").value;
-  if (mode === "exclude-v13") return device.priceType !== "Historical price";
+  if (mode === "exclude-historical") return device.priceType !== "Historical price";
   if (mode === "verified") {
     return device.price !== null && [
       "Automatically collected", "Web reference", "Pre-owned listing"
